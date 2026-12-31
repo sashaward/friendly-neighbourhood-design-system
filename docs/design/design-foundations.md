@@ -46,11 +46,21 @@ with it.
 
 ## Component tokens
 
-The Component collection starts empty. Naming and when to add one: `token_conventions`
+The Component collection holds the 16 `control/base/*` tokens the Checkbox example binds:
+`unchecked/{default|hover|pressed|disabled}/{background|border}` and
+`checked/{default|hover|pressed|disabled}/{background|ink}`. Other controls (radio, switch)
+reuse them before adding new ones. Naming and when to add one: `token_conventions`
 § Component names and § Adding a token.
 
 **Components bind `background/structure/*`, never `background/surface/*`.** Surface is the page
 itself; a component bound to it is a defect.
+
+## Worked example
+
+The **❖  Checkbox - 🖍️** page is a worked example: the component, anatomy, usage and modes
+frames, three motion frames (Check, Uncheck, Check reduced motion) and a context card. Use it
+as a precedent for layout and decisions. It carries the in-progress symbol and has no CRD in
+this repo, so it isn't the `reference_page`.
 
 ## Naming
 
@@ -125,6 +135,16 @@ Each rule, and the question it raises for every new component.
   that stops partway round the curve.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
+
+## About the designer
+
+| | |
+|---|---|
+| Role | Product designer. Uses a design system day to day, new to building one |
+| Explain | Tokens, tiers, variants and CRD terms the first time each comes up. Not design basics |
+| Platforms | iOS and Android |
+| First component | Switch (`tier: core`, `composition: basic`). Precedent: the Checkbox example |
+| Challenge | Direct and brisk. Push back plainly, keep moving, still ask for reasons |
 
 ---
 
