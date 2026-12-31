@@ -1,7 +1,7 @@
 ---
 id: switch
 name: Switch
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: active
 tier: core
@@ -9,10 +9,10 @@ composition: basic
 category: forms
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/TjFPRIb9xDzP8Q7V6x9zfK/CRD-DS-workflow-starter--SW-Copy-?node-id=2009-78
 docs_site:
 related_crds:
   dependency: []
@@ -106,12 +106,15 @@ The switch owns no copy.
   there's no invalid value to show
 * A pending state on the thumb: adds a state, tokens and motion for a case flipping at once and
   reverting on failure covers (B2, B5)
-* Thumb position as the only on/off cue besides colour: a convention people have to know
 * Check and close icons on the thumb: the I and O glyphs are already familiar from iOS's on/off
   labels
 * Track glyphs drawn inside the switch: icons are always instances from the Icons page
 * Swappable track glyphs: the glyph would carry the setting's meaning instead of the value
 * A second size: no evidenced need, and the track glyph would get too small to read
+* The concept's exact sizes: off the token scale by 2px, which isn't a reason for new values
+* The concept's light grey off track: fails 3:1 against the page
+* An outlined off track, like Checkbox's unchecked box: loses the concept's filled look
+* Contrasting glyph ink: the glyphs stay quiet, because thumb position is the cue
 * Label after the track, as in the Checkbox example: looks wrong beside native settings rows on
   iOS and Android
 * A track-and-thumb-only switch with the row owning the label: needs a parent component that
@@ -129,8 +132,6 @@ The switch owns no copy.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| What are the new tokens called: thumb fill for both values, and track glyph ink when off? | Sasha | Before the Switch set's colours are bound | Open |
-| What are the on and off icons called on the Icons page? | Sasha | Before the icons are added | Open |
 
 ## Notes
 
@@ -145,13 +146,17 @@ The switch owns no copy.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| value | Variant | off | off, on | |
+| state | Variant | default | default, pressed, focus, disabled | |
+| Label | Text | Switch label | | |
+| Show label | Boolean | true | | Off: set the instance to hug its width, so the track doesn't sit at the end of an empty row (F2, F4) |
 
 ## Design decisions
 
 * 2026-12-31: A switch applies its change straight away (Scope): people can see it took effect,
   and it keeps the Switch and Checkbox choice unambiguous.
-* 2026-12-31: Track glyphs (F7, F8) give a cue besides colour and position: the value reads at a
-  glance, which matters most for high-stakes settings.
+* 2026-12-31: Track glyphs (F7, F8) are a quiet extra, below 3:1 on purpose: thumb position is the
+  cue besides colour, and the glyphs stay decorative (A2).
 * 2026-12-31: The on and off glyphs are new icons on the Icons page (F7), not artwork drawn in the
   switch: icons are always instances.
 * 2026-12-31: Label before the track (F3), overruling the Checkbox example's control-first
@@ -161,7 +166,14 @@ The switch owns no copy.
 * 2026-12-31: Values are on and off, binding the control set's checked and unchecked tokens
   respectively: on and off is how people and screen readers describe a switch.
 * 2026-12-31: New thumb tokens go in the Component tier, in the shared control set: Switch is a
-  control (token conventions § Which tier, step 2). Names are set at design.
+  control (token conventions § Which tier, step 2).
+* 2026-12-31: The off track, thumb and glyph get their own tokens, named with the part before the
+  element (track-background, thumb-background, glyph-ink): Checkbox's unchecked background and
+  checked ink mean a white box and a white tick, so the switch can't share them.
+* 2026-12-31: The off track is a grey that passes 3:1 against the page in both themes, darker than
+  the concept: the concept's grey failed.
+* 2026-12-31: Sizes sit on the token scale, a little smaller than the concept: no off-scale values.
+* 2026-12-31: The glyph icons are icon/on and icon/off: short, and named for what they mean.
 * 2026-12-31: Category `forms`: it collects an on/off value, beside Checkbox.
 
 ---
