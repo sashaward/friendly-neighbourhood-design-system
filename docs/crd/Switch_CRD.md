@@ -1,9 +1,9 @@
 ---
 id: switch
 name: Switch
-version: 0.1.0
+version: 0.1.1
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: basic
 category: forms
@@ -42,12 +42,13 @@ freezing a card.
 
 * A choice submitted later with a form: Checkbox
 * A mixed or partial value, like select all: Checkbox
+* A settings row with its own background and padding: a list item (not yet in the system)
 
 ## Anatomy
 
 1. **Track**: the pill the thumb travels along. Its colour shows the value
-2. **Thumb**: the circle that sits at one end of the track
-3. **Thumb icon**: the icon on the thumb
+2. **Thumb**: the part that slides along the track
+3. **Track glyph**: the glyph in the track that shows the value
 4. **Label** (optional): the text before the track
 
 ## Functional requirements
@@ -58,8 +59,9 @@ freezing a card.
 * F4: The label takes the width the track doesn't, so the track sits at the end of the switch
 * [open] F5: A long label wraps, with the track level with its first line
 * F6: The thumb sits at the start of the track when off and at the end when on
-* F7: The thumb icon is the check icon when on and the close icon when off
-* F8: The thumb icon can't be swapped or hidden
+* F7: The track glyph is the on icon when on and the off icon when off
+* F8: The track glyph sits on the side of the track away from the thumb
+* F9: The track glyph can't be swapped or hidden
 
 ## States
 
@@ -70,8 +72,8 @@ freezing a card.
 * B1: A tap anywhere on the switch, label included, toggles the value
 * B2: The value changes on tap, without waiting for the consumer to confirm the change
 * [review] B3: When the value changes, the thumb slides along the track, the track changes colour
-  and the thumb icon swaps
-* B4: Under reduced motion, the thumb, track and thumb icon change to the new value with no
+  and the track glyph swaps
+* B4: Under reduced motion, the thumb, track and track glyph change to the new value with no
   transition
 * B5: A value set by the consumer, such as a revert after a failed change, changes the same way
   as a tap (B3, B4)
@@ -83,7 +85,7 @@ The switch owns no copy.
 ## Accessibility
 
 * A1: The switch exposes the switch role, not the checkbox role, with its state as on or off
-* A2: The thumb icon is decorative and hidden from assistive technology
+* A2: The track glyph is decorative and hidden from assistive technology
 * A3: Focus stays on the switch when the consumer reverts its value
 * A4: The consumer's error message announces a failed change; the switch announces nothing itself
 
@@ -91,7 +93,7 @@ The switch owns no copy.
 
 **Composition rules:** none.
 
-**Children:** the check and close icons, from the Icons page.
+**Children:** the on and off icons, from the Icons page.
 
 **Used in:** nothing yet.
 
@@ -105,12 +107,17 @@ The switch owns no copy.
 * A pending state on the thumb: adds a state, tokens and motion for a case flipping at once and
   reverting on failure covers (B2, B5)
 * Thumb position as the only on/off cue besides colour: a convention people have to know
-* Swappable thumb icons: the icon would carry the setting's meaning instead of the value
-* A second size: no evidenced need, and the thumb icon would get too small to read
+* Check and close icons on the thumb: the I and O glyphs are already familiar from iOS's on/off
+  labels
+* Track glyphs drawn inside the switch: icons are always instances from the Icons page
+* Swappable track glyphs: the glyph would carry the setting's meaning instead of the value
+* A second size: no evidenced need, and the track glyph would get too small to read
 * Label after the track, as in the Checkbox example: looks wrong beside native settings rows on
   iOS and Android
 * A track-and-thumb-only switch with the row owning the label: needs a parent component that
   doesn't exist yet
+* A row background and padding owned by Switch: doubles up inside cards and lists (atom versus
+  consumer)
 * A label that doesn't toggle: a much smaller target, unlike both platforms' settings rows
 * Cross-fade under reduced motion: a jump is the least motion, and the consumer's error message
   makes a revert noticeable
@@ -122,8 +129,8 @@ The switch owns no copy.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| What are the new thumb tokens called: thumb fill for both values, and thumb icon ink when off? | Sasha | Before the Switch set's colours are bound | Open |
-| Do the check and close icons stay legible at thumb size? If not, F7 needs rethinking | Sasha | First design pass | Open |
+| What are the new tokens called: thumb fill for both values, and track glyph ink when off? | Sasha | Before the Switch set's colours are bound | Open |
+| What are the on and off icons called on the Icons page? | Sasha | Before the icons are added | Open |
 
 ## Notes
 
@@ -143,8 +150,10 @@ The switch owns no copy.
 
 * 2026-12-31: A switch applies its change straight away (Scope): people can see it took effect,
   and it keeps the Switch and Checkbox choice unambiguous.
-* 2026-12-31: Thumb icons (F7): the value reads at a glance, which matters most for high-stakes
-  settings.
+* 2026-12-31: Track glyphs (F7, F8) give a cue besides colour and position: the value reads at a
+  glance, which matters most for high-stakes settings.
+* 2026-12-31: The on and off glyphs are new icons on the Icons page (F7), not artwork drawn in the
+  switch: icons are always instances.
 * 2026-12-31: Label before the track (F3), overruling the Checkbox example's control-first
   layout: it matches iOS and Android settings rows, and the two controls do different jobs.
 * 2026-12-31: The switch flips before the change is confirmed (B2): it feels instant and needs no
