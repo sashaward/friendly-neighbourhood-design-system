@@ -1,0 +1,187 @@
+---
+id: switch
+name: Switch
+version: 0.1.0
+format: 2
+lifecycle: requested
+tier: core
+composition: basic
+category: forms
+status:
+  requirements: in_progress
+  design_specs: not_started
+  implementation: not_started
+  docs_guidance: in_progress
+figma:
+docs_site:
+related_crds:
+  dependency: []
+  precedent: []
+last_updated: 2026-12-31
+---
+
+# CRD: Switch
+
+---
+
+# 1 · Requirements
+
+## Purpose
+
+Lets someone turn a single setting on or off, with the change applying straight away. Its job is
+to make the current value obvious at a glance, especially for settings with consequences, like
+freezing a card.
+
+## Scope
+
+**In scope:**
+
+* An on/off control, with an optional label, for a setting that applies as soon as it changes
+
+**Out of scope:**
+
+* A choice submitted later with a form: Checkbox
+* A mixed or partial value, like select all: Checkbox
+
+## Anatomy
+
+1. **Track**: the pill the thumb travels along. Its colour shows the value
+2. **Thumb**: the circle that sits at one end of the track
+3. **Thumb icon**: the icon on the thumb
+4. **Label** (optional): the text before the track
+
+## Functional requirements
+
+* F1: A switch has two values, on and off, and no mixed value
+* F2: The label is optional
+* F3: When shown, the label comes before the track
+* F4: The label takes the width the track doesn't, so the track sits at the end of the switch
+* [open] F5: A long label wraps, with the track level with its first line
+* F6: The thumb sits at the start of the track when off and at the end when on
+* F7: The thumb icon is the check icon when on and the close icon when off
+* F8: The thumb icon can't be swapped or hidden
+
+## States
+
+* S1: Each value has default, pressed, focus and disabled states, and no others
+
+## Behaviour
+
+* B1: A tap anywhere on the switch, label included, toggles the value
+* B2: The value changes on tap, without waiting for the consumer to confirm the change
+* [review] B3: When the value changes, the thumb slides along the track, the track changes colour
+  and the thumb icon swaps
+* B4: Under reduced motion, the thumb, track and thumb icon change to the new value with no
+  transition
+* B5: A value set by the consumer, such as a revert after a failed change, changes the same way
+  as a tap (B3, B4)
+
+## Content
+
+The switch owns no copy.
+
+## Accessibility
+
+* A1: The switch exposes the switch role, not the checkbox role, with its state as on or off
+* A2: The thumb icon is decorative and hidden from assistive technology
+* A3: Focus stays on the switch when the consumer reverts its value
+* A4: The consumer's error message announces a failed change; the switch announces nothing itself
+
+## Integration
+
+**Composition rules:** none.
+
+**Children:** the check and close icons, from the Icons page.
+
+**Used in:** nothing yet.
+
+## Ruled out
+
+* Use in a form submitted later: the person can't tell whether the change applied
+* A mixed value: a switch is binary; partial selection is Checkbox's job
+* Hover state, unlike the Checkbox example: touch-first platforms, where a pointer is rare
+* Error state, unlike the Checkbox example: a switch applies at once and reverts on failure, so
+  there's no invalid value to show
+* A pending state on the thumb: adds a state, tokens and motion for a case flipping at once and
+  reverting on failure covers (B2, B5)
+* Thumb position as the only on/off cue besides colour: a convention people have to know
+* Swappable thumb icons: the icon would carry the setting's meaning instead of the value
+* A second size: no evidenced need, and the thumb icon would get too small to read
+* Label after the track, as in the Checkbox example: looks wrong beside native settings rows on
+  iOS and Android
+* A track-and-thumb-only switch with the row owning the label: needs a parent component that
+  doesn't exist yet
+* A label that doesn't toggle: a much smaller target, unlike both platforms' settings rows
+* Cross-fade under reduced motion: a jump is the least motion, and the consumer's error message
+  makes a revert noticeable
+* `checked` and `unchecked` as value names: odd for a switch; people and screen readers say on
+  and off
+* A separate token set for Switch: controls share one set
+
+## Open questions
+
+| Question | Owner | By | Status |
+|---|---|---|---|
+| What are the new thumb tokens called: thumb fill for both values, and thumb icon ink when off? | Sasha | Before the Switch set's colours are bound | Open |
+| Do the check and close icons stay legible at thumb size? If not, F7 needs rethinking | Sasha | First design pass | Open |
+
+## Notes
+
+* Dragging the thumb is allowed where the platform's native switch supports it, never required
+  (B1).
+
+---
+
+# 2 · Design specifications
+
+## Properties in Figma
+
+| Property | Type | Default | Options | Description |
+|---|---|---|---|---|
+
+## Design decisions
+
+* 2026-12-31: A switch applies its change straight away (Scope): people can see it took effect,
+  and it keeps the Switch and Checkbox choice unambiguous.
+* 2026-12-31: Thumb icons (F7): the value reads at a glance, which matters most for high-stakes
+  settings.
+* 2026-12-31: Label before the track (F3), overruling the Checkbox example's control-first
+  layout: it matches iOS and Android settings rows, and the two controls do different jobs.
+* 2026-12-31: The switch flips before the change is confirmed (B2): it feels instant and needs no
+  pending state.
+* 2026-12-31: Values are on and off, binding the control set's checked and unchecked tokens
+  respectively: on and off is how people and screen readers describe a switch.
+* 2026-12-31: New thumb tokens go in the Component tier, in the shared control set: Switch is a
+  control (token conventions § Which tier, step 2). Names are set at design.
+* 2026-12-31: Category `forms`: it collects an on/off value, beside Checkbox.
+
+---
+
+# 3 · Implementation
+
+## Implementation decisions
+
+## Dev notes & deviations
+
+---
+
+# 4 · Documentation guidance
+
+## Usage
+
+**When to use:**
+
+* An on/off setting that applies straight away, like freezing a card
+
+**When not to use:**
+
+* A choice in a form that's submitted later: use Checkbox, so nobody wonders whether it applied
+
+**Patterns:**
+
+**Content:**
+
+## Gotchas
+
+* The switch flips before the change is confirmed. If the change fails, set the value back and
+  show an error message, or the switch shows a setting that never happened (B2, B5, A4).
